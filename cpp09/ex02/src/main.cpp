@@ -6,13 +6,29 @@
 /*   By: admin <admin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 12:54:28 by admin             #+#    #+#             */
-/*   Updated: 2026/11/27 13:53:51 by admin            ###   ########.fr       */
+/*   Updated: 2026/11/29 12:41:24 by admin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
 #include <string>
+#include <exception>
 #include "PMergeMe.hpp"
+
+static void print(const PMergeMe& obj, const PMergeMe::Suite& sorted)
+{
+	const PMergeMe::Suite& raw_chain = obj.getNumbers();
+	std::cout << "Before: ";
+
+	for (size_t i = 0; i < raw_chain.size(); ++i)
+		std::cout << raw_chain[i] << " ";
+	std::cout << "\n";
+
+	std::cout << "After: ";
+	for (size_t i = 0; i < sorted.size(); ++i)
+		std::cout << sorted[i] << " ";
+	std::cout << std::endl;
+}
 
 int main(int argc, char** argv)
 {
@@ -27,18 +43,16 @@ int main(int argc, char** argv)
 	for (int i = 1; i < argc; ++i)
 		numbers.push_back(argv[i]);
 	
-	PMergeMe suite(numbers);
-	
-	const PMergeMe::Suite& nums = suite.getNumbers();
-	
-	for (size_t i = 0; i < nums.size(); ++i)
-		std::cout << nums[i] << " ";
-	std::cout << std::endl;
+	try 
+	{
+		PMergeMe suite(numbers);
+		PMergeMe::Suite sorted = suite.mySort();
+		print(suite, sorted);		
+	}
+	catch (std::exception& e)
+	{
+		std::cerr << e.what() << std::endl;
+	}
 
-	const PMergeMe::Suite& winners = suite.mySort();
-	
-	for (size_t i = 0; i < winners.size(); ++i)
-		std::cout << winners[i] << " ";
-	std::cout << std::endl;
 	return 0;
 }

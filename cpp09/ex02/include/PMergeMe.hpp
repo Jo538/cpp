@@ -6,7 +6,7 @@
 /*   By: admin <admin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 12:47:10 by admin             #+#    #+#             */
-/*   Updated: 2026/11/27 17:00:00 by admin            ###   ########.fr       */
+/*   Updated: 2026/11/29 12:41:01 by admin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,9 @@ private:
 	static Pairs makePairs(const Suite& nums);
 	static Suite winnersOf(const Pairs& pairs);
 	static Pairs orderByChain(Pairs pairs, const Suite& chain);
+	static std::vector<size_t> jacobsthalOrder(size_t count);
+	static void insertPending(Suite& chain, const Pairs& pending);
+	static void binaryInsert(Suite& chain, unsigned int value, size_t end);
 };
 
 #endif

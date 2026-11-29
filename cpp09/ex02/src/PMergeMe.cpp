@@ -6,21 +6,27 @@
 /*   By: admin <admin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 12:50:29 by admin             #+#    #+#             */
-/*   Updated: 2026/11/27 17:00:00 by admin            ###   ########.fr       */
+/*   Updated: 2026/11/29 12:29:14 by admin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <algorithm>
 #include <sstream>
+#include <cstdlib>
+#include <cmath>
+#include <stdexcept>
 #include "PMergeMe.hpp"
 
 PMergeMe::PMergeMe(const std::vector<std::string>& numbers)
 {
 	for (size_t i = 0; i < numbers.size(); ++i)
 	{
-		std::istringstream iss(numbers[i]);
-		int n;
-
-		iss >> n;
+		char* end = NULL;
+		errno = 0;
+		double n = std::strtod(numbers[i].c_str(), &end);
+		if (errno == ERANGE || *end || n < 0 || std::floor(n) != n)
+			throw std::runtime_error("Error: corrupt numbers list");
+		
 		_numbers.push_back(n);
 	}
 }
@@ -52,6 +58,13 @@ PMergeMe::Suite PMergeMe::mergeInsert(const Suite& nums)
 	// Step 5: the loser of the smallest winner goes in front for free
 	chain.insert(chain.begin(), pending[0].second);
 	pending.erase(pending.begin());
+
+	// Steps 6-7: insert the other losers in Jacobsthal order, each with a binary search
+	insertPending(chain, pending);
+
+	// Step 8: the leftover goes in last, searched over the whole chain
+	if (nums.size() % 2 != 0)
+		binaryInsert(chain, nums.back(), chain.size());
 
 	return chain;
 }
@@ -96,4 +109,52 @@ PMergeMe::Pairs PMergeMe::orderByChain(Pairs pairs, const Suite& chain)
 		}
 	}
 	return ordered;
+}
+
+// Pairs are numbered from 1 in chain order. Pair 1 is already inserted (step 5).
+// Insertion order: 3 2, 5 4, 11 10 9 8 7 6, 21 ... 12, ...
+// (each group starts at the next Jacobsthal number and counts down to the previous one)
+// Pair number k is stored in pending[k - 2], so that's what gets pushed.
+std::vector<size_t> PMergeMe::jacobsthalOrder(size_t count)
+{
+	std::vector<size_t> order;
+	size_t prev = 1;
+	size_t curr = 3;
+	size_t lastPair = count + 1;
+
+	while (order.size() < count)
+	{
+		size_t top = std::min(curr, lastPair);
+
+		for (size_t k = top; k > prev; --k)
+			order.push_back(k - 2);
+
+		size_t next = curr + 2 * prev;
+		prev = curr;
+		curr = next;
+	}
+	return order;
+}
+
+void PMergeMe::insertPending(Suite& chain, const Pairs& pending)
+{
+	std::vector<size_t> order = jacobsthalOrder(pending.size());
+
+	for (size_t n = 0; n < order.size(); ++n)
+	{
+		size_t p = order[n];
+		// After step 5, the winner of pending[p] sat at index p + 2.
+		// Each of the n insertions done since then moved it right by at most one.
+		size_t winnerPos = p + 2 + n;
+
+		binaryInsert(chain, pending[p].second, winnerPos);
+	}
+}
+
+// Binary search for value's place among chain[0 .. end), then insert it there.
+void PMergeMe::binaryInsert(Suite& chain, unsigned int value, size_t end)
+{
+	Suite::iterator pos = std::lower_bound(chain.begin(), chain.begin() + end, value);
+
+	chain.insert(pos, value);
 }
