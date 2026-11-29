@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   PMergeMe.cpp                                       :+:      :+:    :+:   */
+/*   PMergeMe.tpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: admin <admin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 12:50:29 by admin             #+#    #+#             */
-/*   Updated: 2026/11/29 13:00:11 by admin            ###   ########.fr       */
+/*   Updated: 2026/11/29 18:33:59 by admin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,9 @@
 #include <cstdlib>
 #include <cmath>
 #include <stdexcept>
-#include "PMergeMe.hpp"
 
-PMergeMe::PMergeMe(const std::vector<std::string>& numbers)
+template <typename ContainerSuite, typename ContainerPair>
+PMergeMe<ContainerSuite, ContainerPair>::PMergeMe(const std::vector<std::string>& numbers)
 {
 	for (size_t i = 0; i < numbers.size(); ++i)
 	{
@@ -32,12 +32,14 @@ PMergeMe::PMergeMe(const std::vector<std::string>& numbers)
 	}
 }
 
-const PMergeMe::Suite& PMergeMe::getNumbers() const
+template <typename ContainerSuite, typename ContainerPair>
+const typename PMergeMe<ContainerSuite, ContainerPair>::Suite& PMergeMe<ContainerSuite, ContainerPair>::getNumbers() const
 {
 	return _numbers;
 }
 
-const PMergeMe::Suite PMergeMe::mySort()
+template <typename ContainerSuite, typename ContainerPair>
+const typename PMergeMe<ContainerSuite, ContainerPair>::Suite PMergeMe<ContainerSuite, ContainerPair>::mySort()
 {
 	std::clock_t start = std::clock();
 	Suite sorted = mergeInsert(_numbers);
@@ -46,7 +48,8 @@ const PMergeMe::Suite PMergeMe::mySort()
 	return (sorted);
 }
 
-PMergeMe::Suite PMergeMe::mergeInsert(const Suite& nums)
+template <typename ContainerSuite, typename ContainerPair>
+typename PMergeMe<ContainerSuite, ContainerPair>::Suite PMergeMe<ContainerSuite, ContainerPair>::mergeInsert(const Suite& nums)
 {
 	if (nums.size() < 2)
 		return nums;
@@ -74,7 +77,8 @@ PMergeMe::Suite PMergeMe::mergeInsert(const Suite& nums)
 	return chain;
 }
 
-PMergeMe::Pairs PMergeMe::makePairs(const Suite& nums)
+template <typename ContainerSuite, typename ContainerPair>
+typename PMergeMe<ContainerSuite, ContainerPair>::Pairs PMergeMe<ContainerSuite, ContainerPair>::makePairs(const Suite& nums)
 {
 	Pairs pairs;
 
@@ -88,7 +92,8 @@ PMergeMe::Pairs PMergeMe::makePairs(const Suite& nums)
 	return pairs;
 }
 
-PMergeMe::Suite PMergeMe::winnersOf(const Pairs& pairs)
+template <typename ContainerSuite, typename ContainerPair>
+typename PMergeMe<ContainerSuite, ContainerPair>::Suite PMergeMe<ContainerSuite, ContainerPair>::winnersOf(const Pairs& pairs)
 {
 	Suite winners;
 
@@ -97,7 +102,8 @@ PMergeMe::Suite PMergeMe::winnersOf(const Pairs& pairs)
 	return winners;
 }
 
-PMergeMe::Pairs PMergeMe::orderByChain(Pairs pairs, const Suite& chain)
+template <typename ContainerSuite, typename ContainerPair>
+typename PMergeMe<ContainerSuite, ContainerPair>::Pairs PMergeMe<ContainerSuite, ContainerPair>::orderByChain(Pairs pairs, const Suite& chain)
 {
 	Pairs ordered;
 
@@ -120,7 +126,8 @@ PMergeMe::Pairs PMergeMe::orderByChain(Pairs pairs, const Suite& chain)
 // Insertion order: 3 2, 5 4, 11 10 9 8 7 6, 21 ... 12, ...
 // (each group starts at the next Jacobsthal number and counts down to the previous one)
 // Pair number k is stored in pending[k - 2], so that's what gets pushed.
-std::vector<size_t> PMergeMe::jacobsthalOrder(size_t count)
+template <typename ContainerSuite, typename ContainerPair>
+std::vector<size_t> PMergeMe<ContainerSuite, ContainerPair>::jacobsthalOrder(size_t count)
 {
 	std::vector<size_t> order;
 	size_t prev = 1;
@@ -141,7 +148,8 @@ std::vector<size_t> PMergeMe::jacobsthalOrder(size_t count)
 	return order;
 }
 
-void PMergeMe::insertPending(Suite& chain, const Pairs& pending)
+template <typename ContainerSuite, typename ContainerPair>
+void PMergeMe<ContainerSuite, ContainerPair>::insertPending(Suite& chain, const Pairs& pending)
 {
 	std::vector<size_t> order = jacobsthalOrder(pending.size());
 
@@ -157,13 +165,16 @@ void PMergeMe::insertPending(Suite& chain, const Pairs& pending)
 }
 
 // Binary search for value's place among chain[0 .. end), then insert it there.
-void PMergeMe::binaryInsert(Suite& chain, unsigned int value, size_t end)
+template <typename ContainerSuite, typename ContainerPair>
+void PMergeMe<ContainerSuite, ContainerPair>::binaryInsert(Suite& chain, unsigned int value, size_t end)
 {
-	Suite::iterator pos = std::lower_bound(chain.begin(), chain.begin() + end, value);
+	typename Suite::iterator pos = std::lower_bound(chain.begin(), chain.begin() + end, value);
 
 	chain.insert(pos, value);
 }
-double PMergeMe::getTime() const
+
+template <typename ContainerSuite, typename ContainerPair>
+double PMergeMe<ContainerSuite, ContainerPair>::getTime() const
 {
 	return _time;
 }

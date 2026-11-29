@@ -6,7 +6,7 @@
 /*   By: admin <admin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 12:47:10 by admin             #+#    #+#             */
-/*   Updated: 2026/11/29 12:58:21 by admin            ###   ########.fr       */
+/*   Updated: 2026/11/29 18:31:40 by admin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,11 @@
 # include <utility>
 # include <vector>
 
+template <typename ContainerSuite, typename ContainerPair>
 class PMergeMe
 {
 public:
-	typedef std::vector<unsigned int> Suite;
+	typedef ContainerSuite Suite;
 
 	PMergeMe() {}
 	PMergeMe(const std::vector<std::string>& numbers);
@@ -35,7 +36,7 @@ public:
 private:
 	// first = winner (bigger), second = loser (smaller)
 	typedef std::pair<unsigned int, unsigned int> Pair;
-	typedef std::vector<Pair> Pairs;
+	typedef ContainerPair Pairs;
 
 	Suite _numbers;
 	double _time;
@@ -48,5 +49,7 @@ private:
 	static void insertPending(Suite& chain, const Pairs& pending);
 	static void binaryInsert(Suite& chain, unsigned int value, size_t end);
 };
+
+# include "PMergeMe.tpp"
 
 #endif

@@ -6,18 +6,21 @@
 /*   By: admin <admin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 12:54:28 by admin             #+#    #+#             */
-/*   Updated: 2026/11/29 13:06:39 by admin            ###   ########.fr       */
+/*   Updated: 2026/11/29 18:43:47 by admin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <iostream>
 #include <string>
 #include <exception>
+#include <vector>
+#include <deque>
 #include "PMergeMe.hpp"
 
-static void print(const PMergeMe& obj, const PMergeMe::Suite& sorted)
+template <typename SortVector, typename SortDeque>
+static void print(const SortVector& objVector, const SortDeque& objDeque, const typename SortVector::Suite& sorted)
 {
-	const PMergeMe::Suite& raw_chain = obj.getNumbers();
+	const typename SortVector::Suite& raw_chain = objVector.getNumbers();
 	std::cout << "Before: ";
 
 	for (size_t i = 0; i < raw_chain.size(); ++i)
@@ -30,7 +33,10 @@ static void print(const PMergeMe& obj, const PMergeMe::Suite& sorted)
 	std::cout << std::endl;
 
 	std::cout << "Time to process a range of " << raw_chain.size() << " elements with std::vector : "
-	          << obj.getTime() << " us" << std::endl;
+	          << objVector.getTime() << " us" << std::endl;
+
+	std::cout << "Time to process a range of " << raw_chain.size() << " elements with std::deque : "
+	          << objDeque.getTime() << " us" << std::endl;
 }
 
 int main(int argc, char** argv)
@@ -48,9 +54,13 @@ int main(int argc, char** argv)
 	
 	try 
 	{
-		PMergeMe suite(numbers);
-		PMergeMe::Suite sorted = suite.mySort();
-		print(suite, sorted);		
+		PMergeMe<std::vector<unsigned int>, std::vector<std::pair<unsigned int, unsigned int> > > suiteVector(numbers);
+		PMergeMe<std::vector<unsigned int>, std::vector<std::pair<unsigned int, unsigned int> > >::Suite sortedVector = suiteVector.mySort();
+
+		PMergeMe<std::deque<unsigned int>, std::deque<std::pair<unsigned int, unsigned int> > > suiteDeque(numbers);
+		PMergeMe<std::deque<unsigned int>, std::deque<std::pair<unsigned int, unsigned int> > >::Suite sortedDeque = suiteDeque.mySort();
+		
+		print(suiteVector, suiteDeque, sortedVector);		
 	}
 	catch (std::exception& e)
 	{

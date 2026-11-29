@@ -1,11 +1,11 @@
 
 CC = c++
-FLAGS = -std=c++98 -Wall -Wextra -Werror -g3 -O0
+FLAGS = -std=c++98 -Wall -Wextra -Werror
 SRC_DIR = src
 INC_DIR = include
 INC = -I$(INC_DIR)
 OBJ_DIR = obj
-SRC = main.cpp PMergeMe.cpp
+SRC = main.cpp
 OBJ = $(addprefix $(OBJ_DIR)/, $(SRC:.cpp=.o))
 NAME = PMergeMe
 
