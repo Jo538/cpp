@@ -6,7 +6,7 @@
 /*   By: admin <admin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 12:54:28 by admin             #+#    #+#             */
-/*   Updated: 2026/11/29 12:41:24 by admin            ###   ########.fr       */
+/*   Updated: 2026/11/29 13:06:39 by admin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,9 @@ static void print(const PMergeMe& obj, const PMergeMe::Suite& sorted)
 	for (size_t i = 0; i < sorted.size(); ++i)
 		std::cout << sorted[i] << " ";
 	std::cout << std::endl;
+
+	std::cout << "Time to process a range of " << raw_chain.size() << " elements with std::vector : "
+	          << obj.getTime() << " us" << std::endl;
 }
 
 int main(int argc, char** argv)

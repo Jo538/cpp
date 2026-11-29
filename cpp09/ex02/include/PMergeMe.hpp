@@ -6,7 +6,7 @@
 /*   By: admin <admin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 12:47:10 by admin             #+#    #+#             */
-/*   Updated: 2026/11/29 12:41:01 by admin            ###   ########.fr       */
+/*   Updated: 2026/11/29 12:58:21 by admin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,13 @@ public:
 
 	PMergeMe() {}
 	PMergeMe(const std::vector<std::string>& numbers);
-	PMergeMe(const PMergeMe& other) : _numbers(other._numbers) {}
-	PMergeMe& operator=(const PMergeMe& other) { _numbers = other._numbers; return *this; }
+	PMergeMe(const PMergeMe& other) : _numbers(other._numbers), _time(other._time) {}
+	PMergeMe& operator=(const PMergeMe& other) { _numbers = other._numbers; _time = other._time; return *this; }
 	~PMergeMe() {}
 
 	const Suite& getNumbers() const;
-	Suite mySort() const;
+	double getTime() const;
+	const Suite mySort();
 
 private:
 	// first = winner (bigger), second = loser (smaller)
@@ -37,6 +38,7 @@ private:
 	typedef std::vector<Pair> Pairs;
 
 	Suite _numbers;
+	double _time;
 
 	static Suite mergeInsert(const Suite& nums);
 	static Pairs makePairs(const Suite& nums);

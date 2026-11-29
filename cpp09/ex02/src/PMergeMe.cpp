@@ -6,12 +6,13 @@
 /*   By: admin <admin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 12:50:29 by admin             #+#    #+#             */
-/*   Updated: 2026/11/29 12:29:14 by admin            ###   ########.fr       */
+/*   Updated: 2026/11/29 13:00:11 by admin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <algorithm>
 #include <sstream>
+#include <ctime>
 #include <cstdlib>
 #include <cmath>
 #include <stdexcept>
@@ -36,9 +37,13 @@ const PMergeMe::Suite& PMergeMe::getNumbers() const
 	return _numbers;
 }
 
-PMergeMe::Suite PMergeMe::mySort() const
+const PMergeMe::Suite PMergeMe::mySort()
 {
-	return mergeInsert(_numbers);
+	std::clock_t start = std::clock();
+	Suite sorted = mergeInsert(_numbers);
+	std::clock_t end = std::clock();
+	_time = static_cast<double>(end - start) * 1000000.0 / CLOCKS_PER_SEC;
+	return (sorted);
 }
 
 PMergeMe::Suite PMergeMe::mergeInsert(const Suite& nums)
@@ -157,4 +162,8 @@ void PMergeMe::binaryInsert(Suite& chain, unsigned int value, size_t end)
 	Suite::iterator pos = std::lower_bound(chain.begin(), chain.begin() + end, value);
 
 	chain.insert(pos, value);
+}
+double PMergeMe::getTime() const
+{
+	return _time;
 }
