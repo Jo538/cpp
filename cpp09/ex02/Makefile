@@ -5,9 +5,9 @@ SRC_DIR = src
 INC_DIR = include
 INC = -I$(INC_DIR)
 OBJ_DIR = obj
-SRC = main.cpp
+SRC = main.cpp PmergeMe.cpp
 OBJ = $(addprefix $(OBJ_DIR)/, $(SRC:.cpp=.o))
-NAME = PMergeMe
+NAME = PmergeMe
 
 all : $(NAME)
 

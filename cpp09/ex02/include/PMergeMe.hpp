@@ -1,46 +1,60 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   PMergeMe.hpp                                       :+:      :+:    :+:   */
+/*   PmergeMe.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: admin <admin@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 12:47:10 by admin             #+#    #+#             */
-/*   Updated: 2026/11/29 18:31:40 by admin            ###   ########.fr       */
+/*   Updated: 2026/11/29 20:05:00 by admin            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PMERGE_HPP
-# define PMERGE_HPP
+#ifndef PMERGEME_HPP
+# define PMERGEME_HPP
 
+# include <cstddef>
+# include <list>
 # include <string>
 # include <utility>
 # include <vector>
 
-template <typename ContainerSuite, typename ContainerPair>
-class PMergeMe
+class PmergeMe
 {
 public:
-	typedef ContainerSuite Suite;
+	typedef std::vector<unsigned int> Suite;
+	typedef std::list<unsigned int> List;
 
-	PMergeMe() {}
-	PMergeMe(const std::vector<std::string>& numbers);
-	PMergeMe(const PMergeMe& other) : _numbers(other._numbers), _time(other._time) {}
-	PMergeMe& operator=(const PMergeMe& other) { _numbers = other._numbers; _time = other._time; return *this; }
-	~PMergeMe() {}
+	PmergeMe();
+	PmergeMe(const std::vector<std::string>& args);
+	PmergeMe(const PmergeMe& other);
+	PmergeMe& operator=(const PmergeMe& other);
+	~PmergeMe();
 
 	const Suite& getNumbers() const;
-	double getTime() const;
-	const Suite mySort();
+	double getTimeVector() const;
+	double getTimeList() const;
+
+	const Suite mySortVector();
+	const List mySortList();
 
 private:
 	// first = winner (bigger), second = loser (smaller)
 	typedef std::pair<unsigned int, unsigned int> Pair;
-	typedef ContainerPair Pairs;
+	typedef std::vector<Pair> Pairs;
+	typedef std::list<Pair> PairList;
 
+	std::vector<std::string> _args;
 	Suite _numbers;
-	double _time;
+	List _numbersList;
+	double _timeVector;
+	double _timeList;
 
+	// Shared: validates one argument (not tied to any container)
+	static bool isInt(double num);
+	static unsigned int parseNumber(const std::string& str);
+
+	// std::vector version
 	static Suite mergeInsert(const Suite& nums);
 	static Pairs makePairs(const Suite& nums);
 	static Suite winnersOf(const Pairs& pairs);
@@ -48,8 +62,15 @@ private:
 	static std::vector<size_t> jacobsthalOrder(size_t count);
 	static void insertPending(Suite& chain, const Pairs& pending);
 	static void binaryInsert(Suite& chain, unsigned int value, size_t end);
-};
 
-# include "PMergeMe.tpp"
+	// std::list version
+	static List mergeInsertList(const List& nums);
+	static PairList makePairsList(const List& nums);
+	static List winnersOfList(const PairList& pairs);
+	static PairList orderByChainList(PairList pairs, const List& chain);
+	static std::list<size_t> jacobsthalOrderList(size_t count);
+	static void insertPendingList(List& chain, const PairList& pending);
+	static void binaryInsertList(List& chain, unsigned int value, size_t end);
+};
 
 #endif
