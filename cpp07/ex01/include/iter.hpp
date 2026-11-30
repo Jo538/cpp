@@ -6,7 +6,7 @@
 /*   By: jchartie <jchartie@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 13:20:14 by admin             #+#    #+#             */
-/*   Updated: 2026/11/23 11:42:04 by jchartie         ###   ########.fr       */
+/*   Updated: 2026/11/30 11:13:10 by jchartie         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void printValue(T& var)
 }
 
 template <typename C, typename T>
-void iter(C* address, int length, void (*func)(T&))
+void iter(C* address, int length, void (*func)(T))
 {
 	for (int i = 0; i < length; i++)
 	{
